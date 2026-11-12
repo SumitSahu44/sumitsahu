@@ -35,11 +35,11 @@ export default function WordPlayground() {
 
         <div className="h-[clamp(17rem,45svh,29rem)] overflow-hidden rounded-2xl border border-white/15 bg-[#121110] [background-image:radial-gradient(rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:20px_20px]">
           <FallingText
-            text="GOOD WEBSITES DON’T JUST SIT STILL."
-            highlightWords={["SIT", "STILL"]}
+            text="GOOD WEBSITES MOVE WITH PURPOSE AND MAKE THE WEB FEEL ALIVE."
+            highlightWords={["MOVE", "PURPOSE", "ALIVE"]}
             trigger="hover"
             variant="tiles"
-            fontSize="clamp(1.125rem, 4vw, 3rem)"
+            fontSize="clamp(1rem, 2.6vw, 2rem)"
             accentColor="#ff8c00"
             bounciness={0.35}
             scatter={0.65}

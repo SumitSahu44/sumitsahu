@@ -3,6 +3,7 @@ import OverviewSection from "@/components/OverviewSection";
 import WorkShowcase from "@/components/WorkShowcase";
 import VideoRevealSection from "@/components/VideoRevealSection";
 import KineticText from "@/components/KineticText";
+import JourneySection from "@/components/JourneySection";
 import GsapHorizontalScroll from "@/components/GsapHorizontalScroll";
 import MagneticGrid from "@/components/MagneticGrid";
 import FixedBgSection from "@/components/FixedBgSection";
@@ -25,6 +26,7 @@ export default function Home() {
       <ServicesSection />
       <GsapHorizontalScroll />
       <KineticText />
+      <JourneySection />
       <div className="portfolio-gallery bg-[#080808]">
         <ProjectsSection />
         <ContactSection />
