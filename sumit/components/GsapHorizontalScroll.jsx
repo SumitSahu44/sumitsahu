@@ -379,137 +379,149 @@ const GsapHorizontalScroll = () => {
         className="relative flex h-[100svh] w-full flex-col gap-5 pt-[clamp(4.5rem,13svh,7rem)] md:w-max md:flex-row md:items-center md:gap-0 md:px-12 md:pt-0"
       >
         <div className="relative z-10 shrink-0 px-4 md:w-[38vw] md:pr-10 md:pl-0">
-          <h2 className="text-[clamp(2rem,9vw,3.5rem)] leading-[0.95] font-black tracking-tight text-[#fffce1] md:text-[clamp(2.75rem,5.4vw,5.75rem)]">
-            My tech <br className="hidden md:block" />
-            <span className="text-[#ff8709]">stack.</span>
+          {/* Subtle Ambient Glow */}
+          <div className="absolute -top-12 -left-12 w-48 h-48 bg-[#ff8709]/10 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Eyebrow Tag */}
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-3 md:mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff8709] animate-pulse" />
+            <span className="text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] text-[#ff8709] font-medium">
+              Core Arsenal
+            </span>
+          </div>
+
+          <h2 className="text-[clamp(2.25rem,7vw,3.5rem)] md:text-[clamp(2.75rem,5.2vw,5.5rem)] font-black uppercase tracking-tight leading-[0.92] text-white">
+            My Tech <br className="hidden md:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff8709] via-amber-400 to-[#ff8709]">
+              Stack.
+            </span>
           </h2>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70 md:mt-6 lg:text-base">
-            I build full-stack web apps with MongoDB, Express, React and Node.js.
-            For Shopify storefronts, I develop custom themes and reusable sections in Liquid.
+          <p className="mt-3 max-w-xs sm:max-w-sm md:max-w-md text-xs sm:text-sm md:text-base leading-relaxed text-white/65 font-light md:mt-5">
+            Engineering high-performance web applications and custom Shopify storefronts — powered by scalable architecture, clean code, and fluid motion design.
           </p>
         </div>
 
         <div ref={rowRef} className="flex w-max min-h-0 flex-1 items-center px-4 pb-10 max-md:max-h-[min(52svh,28rem)] md:flex-none md:px-0 md:pb-0">
-        {/* Word groups */}
-        {wordGroups.map((group) => (
-          <div
-            key={group.id}
-            className="hscroll-word-group"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "clamp(12px, 2vw, 24px)",
-              minWidth: "fit-content",
-              padding: "0 clamp(30px, 5vw, 80px)",
-              position: "relative",
-              perspective: "800px",
-            }}
-          >
-            {/* Decorative SVG elements */}
-            {group.decor.map((decorType, dIdx) => (
-              <DecorElement key={`${group.id}-decor-${dIdx}`} type={decorType} />
-            ))}
+          {/* Word groups */}
+          {wordGroups.map((group) => (
+            <div
+              key={group.id}
+              className="hscroll-word-group"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "clamp(12px, 2vw, 24px)",
+                minWidth: "fit-content",
+                padding: "0 clamp(30px, 5vw, 80px)",
+                position: "relative",
+                perspective: "800px",
+              }}
+            >
+              {/* Decorative SVG elements */}
+              {group.decor.map((decorType, dIdx) => (
+                <DecorElement key={`${group.id}-decor-${dIdx}`} type={decorType} />
+              ))}
 
-            {/* Word badges */}
-            {group.words.map((word, wIdx) => {
-              const colors = colorMap[word.color];
-              const isTransparent = word.color === "transparent";
-              const isLarge = word.size === "large";
-              const rotation = word.rotate || 0;
+              {/* Word badges */}
+              {group.words.map((word, wIdx) => {
+                const colors = colorMap[word.color];
+                const isTransparent = word.color === "transparent";
+                const isLarge = word.size === "large";
+                const rotation = word.rotate || 0;
 
-              return (
-                <div
-                  key={`${group.id}-word-${wIdx}`}
-                  className="hscroll-word"
-                  style={{
-                    position: "relative",
-                    transformStyle: "preserve-3d",
-                    transform: `rotate(${rotation}deg)`,
-                  }}
-                >
-                  {/* Shadow behind badge */}
-                  {!isTransparent && (
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "12px",
-                        left: "12px",
-                        right: "-12px",
-                        bottom: "-12px",
-                        backgroundColor: "#000",
-                        borderRadius: "10px",
-                        opacity: 0.4,
-                        zIndex: 1,
-                      }}
-                    />
-                  )}
-
-                  {/* The badge itself */}
-                  <span
+                return (
+                  <div
+                    key={`${group.id}-word-${wIdx}`}
+                    className="hscroll-word"
                     style={{
-                      display: "inline-flex",
-                      padding: isLarge
-                        ? "clamp(12px, 1.5vh, 18px) clamp(16px, 2vw, 24px)"
-                        : "clamp(8px, 1vh, 14px) clamp(10px, 1.5vw, 18px)",
-                      background: colors.bg,
-                      color: colors.text,
-                      borderRadius: isTransparent ? "0" : "10px",
-                      fontFamily: "'Inter', 'SF Pro', system-ui, sans-serif",
-                      fontSize: isLarge
-                        ? "clamp(30px, 5.2vw, 90px)"
-                        : "clamp(20px, 3.5vw, 54px)",
-                      fontWeight: 600,
-                      lineHeight: 1,
-                      letterSpacing: "-0.02em",
-                      whiteSpace: "nowrap",
                       position: "relative",
-                      zIndex: 2,
+                      transformStyle: "preserve-3d",
+                      transform: `rotate(${rotation}deg)`,
                     }}
                   >
-                    {word.text}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        ))}
+                    {/* Shadow behind badge */}
+                    {!isTransparent && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "12px",
+                          left: "12px",
+                          right: "-12px",
+                          bottom: "-12px",
+                          backgroundColor: "#000",
+                          borderRadius: "10px",
+                          opacity: 0.4,
+                          zIndex: 1,
+                        }}
+                      />
+                    )}
 
-        <div className="relative z-10 my-auto ml-6 grid w-[calc(100vw-3rem)] shrink-0 items-center gap-3 overflow-hidden rounded-2xl bg-[#ff8709] p-4 text-[#17100b] sm:p-6 md:my-0 md:ml-12 md:w-[calc(100vw-6rem)] md:grid-cols-[1.25fr_1fr] md:gap-6 md:p-10 lg:p-14">
-          <div className="relative z-10 min-w-0">
-            <h3 className="text-[clamp(2rem,6.5vw,7rem)] leading-[0.94] font-black tracking-tighter">
-              See what<br />I build.
-            </h3>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed md:mt-4">
-              Explore the storefronts and business websites in my portfolio.
-            </p>
-            <a
-              href="#work"
-              className="group mt-3 inline-flex items-center gap-3 rounded-full bg-[#17100b] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#17100b] focus-visible:outline-[#17100b] sm:px-5 md:mt-5"
-            >
-              Explore Project Lab
-              <span aria-hidden="true" className="text-base leading-none transition-transform motion-safe:group-hover:translate-x-0.5">↗</span>
-            </a>
-          </div>
+                    {/* The badge itself */}
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        padding: isLarge
+                          ? "clamp(12px, 1.5vh, 18px) clamp(16px, 2vw, 24px)"
+                          : "clamp(8px, 1vh, 14px) clamp(10px, 1.5vw, 18px)",
+                        background: colors.bg,
+                        color: colors.text,
+                        borderRadius: isTransparent ? "0" : "10px",
+                        fontFamily: "'Inter', 'SF Pro', system-ui, sans-serif",
+                        fontSize: isLarge
+                          ? "clamp(30px, 5.2vw, 90px)"
+                          : "clamp(20px, 3.5vw, 54px)",
+                        fontWeight: 600,
+                        lineHeight: 1,
+                        letterSpacing: "-0.02em",
+                        whiteSpace: "nowrap",
+                        position: "relative",
+                        zIndex: 2,
+                      }}
+                    >
+                      {word.text}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
 
-          <div className="grid min-w-0 grid-cols-2 gap-2 md:gap-3">
-            {projectPreviews.map(({ name, src }) => (
-              <figure key={name} className="min-w-0 overflow-hidden rounded-lg border border-[#17100b]/20 bg-[#17100b] text-white md:rounded-xl">
-                <div className="relative h-12 bg-[#f6e4cc] max-md:[@media(max-height:650px)]:h-9 md:aspect-[16/10] md:h-auto">
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 40vw, (max-width: 1279px) 18vw, 20vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="px-2 py-1.5 text-[11px] leading-tight font-semibold md:px-3 md:py-2.5 md:text-sm">
-                  {name}
-                </figcaption>
-              </figure>
-            ))}
+          <div className="relative z-10 my-auto ml-6 grid w-[calc(100vw-3rem)] shrink-0 items-center gap-3 overflow-hidden rounded-2xl bg-[#ff8709] p-4 text-[#17100b] sm:p-6 md:my-0 md:ml-12 md:w-[calc(100vw-6rem)] md:grid-cols-[1.25fr_1fr] md:gap-6 md:p-10 lg:p-14">
+            <div className="relative z-10 min-w-0">
+              <h3 className="text-[clamp(2rem,6.5vw,7rem)] leading-[0.94] font-black tracking-tighter">
+                See what<br />I build.
+              </h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed md:mt-4">
+                Explore the storefronts and business websites in my portfolio.
+              </p>
+              <a
+                href="#work"
+                className="group mt-3 inline-flex items-center gap-3 rounded-full bg-[#17100b] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#17100b] focus-visible:outline-[#17100b] sm:px-5 md:mt-5"
+              >
+                Explore Project Lab
+                <span aria-hidden="true" className="text-base leading-none transition-transform motion-safe:group-hover:translate-x-0.5">↗</span>
+              </a>
+            </div>
+
+            <div className="grid min-w-0 grid-cols-2 gap-2 md:gap-3">
+              {projectPreviews.map(({ name, src }) => (
+                <figure key={name} className="min-w-0 overflow-hidden rounded-lg border border-[#17100b]/20 bg-[#17100b] text-white md:rounded-xl">
+                  <div className="relative h-12 bg-[#f6e4cc] max-md:[@media(max-height:650px)]:h-9 md:aspect-[16/10] md:h-auto">
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 40vw, (max-width: 1279px) 18vw, 20vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="px-2 py-1.5 text-[11px] leading-tight font-semibold md:px-3 md:py-2.5 md:text-sm">
+                    {name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
         </div>
       </div>
 

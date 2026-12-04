@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
@@ -24,6 +24,7 @@ const steps = [
 
 export default function JourneySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trailGradient = useId();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -35,9 +36,10 @@ export default function JourneySection() {
     motion.add("(prefers-reduced-motion: no-preference) and (min-height: 440px)", () => {
       const heading = section.querySelector("[data-journey-outline]");
       const fill = section.querySelector("[data-journey-fill]");
-      const dot = section.querySelector<HTMLElement>("[data-journey-dot]");
+      const dot = section.querySelector<SVGGElement>("[data-journey-dot]");
+      const trail = section.querySelector<SVGPathElement>("[data-journey-trail]");
       const chapters = gsap.utils.toArray<HTMLElement>("[data-journey-chapter]", section);
-      if (!dot) return;
+      if (!dot || !trail) return;
 
       gsap.set(section, { attr: { "data-animated": "" } });
       gsap.set(heading, { color: "transparent" });
@@ -46,17 +48,32 @@ export default function JourneySection() {
       const ease = gsap.parseEase("sine.inOut");
       const renderScene = () => {
         const progress = clamp(playhead.time / 3.3);
-        const zigzag = (1 - 2 * Math.acos(Math.cos(progress * Math.PI * 5 + Math.PI / 2)) / Math.PI);
-        const dotX = zigzag * (24 + 44 * progress);
-        const dotZ = -740 + 890 * progress;
-        dot.style.transform = `translate3d(${dotX}px, 0, ${dotZ}px) scale(${0.48 + 0.52 * progress})`;
-        dot.style.opacity = String(0.48 + 0.52 * progress);
+        const sway = Math.sin(progress * Math.PI * 5);
+        const tipX = 120 - sway * (28 + 57 * progress);
+        const tipY = 72 - progress * 48;
+        const bendX = 120 + (120 - tipX) * 0.35;
+        const shoulderY = tipY + 62;
+        trail.setAttribute("d", [
+          "M 117 650",
+          `V ${shoulderY + 34}`,
+          `C 117 ${shoulderY + 7}, ${bendX - 1} ${shoulderY + 4}, ${bendX - 1} ${shoulderY}`,
+          `S ${tipX} ${tipY + 19}, ${tipX} ${tipY}`,
+          `C ${tipX + 1} ${tipY + 19}, ${bendX + 1} ${shoulderY - 15}, ${bendX + 1} ${shoulderY}`,
+          `S 123 ${shoulderY + 7}, 123 ${shoulderY + 34}`,
+          "V 650 Z",
+        ].join(" "));
+        dot.setAttribute("transform", `translate(${tipX} ${tipY}) scale(${0.95 - 0.27 * progress})`);
+
+        const chapterInterval = 0.7;
+        const fadeDuration = 0.2;
+        const sequenceDuration = chapters.length * chapterInterval + fadeDuration;
 
         chapters.forEach((chapter, index) => {
-          const chapterProgress = clamp(progress * chapters.length - index);
-          const arrival = ease(clamp(chapterProgress / 0.74));
-          const departure = clamp((chapterProgress - 0.74) / 0.26);
-          const opacity = clamp(chapterProgress / 0.2) * (1 - departure);
+          const chapterProgress = clamp(progress * sequenceDuration - index * chapterInterval);
+          const arrival = ease(clamp(chapterProgress / chapterInterval));
+          const fadeIn = ease(clamp(chapterProgress / fadeDuration));
+          const fadeOut = ease(clamp((chapterProgress - chapterInterval) / fadeDuration));
+          const opacity = fadeIn * (1 - fadeOut);
           const side = index % 2 === 0 ? 1 : -1;
           const x = side * (1 - arrival) * 55;
           const z = -500 * (1 - arrival);
@@ -84,8 +101,8 @@ export default function JourneySection() {
         .to(playhead, { time: 3.3, duration: 3.3, ease: "none", onUpdate: renderScene }, 0);
 
       return () => {
-        dot.style.removeProperty("transform");
-        dot.style.removeProperty("opacity");
+        dot.removeAttribute("transform");
+        trail.removeAttribute("d");
         chapters.forEach((chapter) => {
           chapter.style.removeProperty("visibility");
           chapter.style.removeProperty("opacity");
@@ -106,12 +123,20 @@ export default function JourneySection() {
         </h2>
 
         <div className="relative mt-5 group-data-[animated]/journey:pt-24 md:mt-10 md:group-data-[animated]/journey:pt-0">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-24 place-items-center [perspective:420px] group-data-[animated]/journey:grid md:inset-y-0 md:left-1/2 md:right-auto md:h-auto md:w-40 md:-translate-x-1/2">
-            <div className="absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-transparent via-[#ff9c3c]/35 to-transparent" />
-            <div className="absolute size-16 rounded-full border border-[#ff9c3c]/20 md:size-24" />
-            <div className="absolute size-10 rounded-full border border-[#ff9c3c]/30 md:size-14" />
-            <div data-journey-dot className="size-6 rounded-full bg-[radial-gradient(circle_at_32%_28%,#fff1d9,#ff9c3c_48%,#a33a08_100%)] shadow-[0_0_24px_#ff8c0070]" />
-          </div>
+          <svg aria-hidden="true" viewBox="0 0 240 160" className="pointer-events-none absolute left-1/2 top-0 hidden w-36 -translate-x-1/2 overflow-visible group-data-[animated]/journey:block md:top-1/4 md:w-[22%]">
+            <defs>
+              <linearGradient id={trailGradient} x1="0" y1="20" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#ff9c3c" stopOpacity=".24" />
+                <stop offset=".55" stopColor="#ff9c3c" stopOpacity=".7" />
+                <stop offset="1" stopColor="#ff8c00" />
+              </linearGradient>
+            </defs>
+            <path data-journey-trail fill={`url(#${trailGradient})`} />
+            <g data-journey-dot>
+              <circle r="9" fill="#ff9c3c" opacity=".2" />
+              <circle r="4" fill="#ffad59" />
+            </g>
+          </svg>
           <ol className="mx-auto grid max-w-2xl gap-7 group-data-[animated]/journey:max-w-none">
             {steps.map(({ label, title, description }, index) => (
               <li key={label} data-journey-chapter className={`max-w-sm group-data-[animated]/journey:[grid-area:1/1] group-data-[animated]/journey:w-[88%] md:group-data-[animated]/journey:w-[39%] ${index % 2 ? "justify-self-end text-right md:text-left" : "md:text-right"}`}>

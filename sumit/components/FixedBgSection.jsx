@@ -40,8 +40,9 @@ const FixedBgSection = () => {
           style={{ y: textY, opacity }}
           className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 pt-28 pb-16"
         >
-          <h2 className="text-6xl md:text-[10rem] font-black text-white uppercase leading-none tracking-tighter">
-            Digital <br /> <span className="text-transparent stroke-white stroke-[1px]">Architect</span>
+          <h2 className="text-6xl md:text-[10rem] font-black text-white uppercase leading-[0.86] tracking-tighter">
+            <span className="block -translate-x-[0.22em]">About</span>{" "}
+            <span className="block text-transparent stroke-white stroke-[1px]">Sumit</span>
           </h2>
           <p className="mt-8 text-gray-300 max-w-2xl text-lg md:text-xl font-light leading-relaxed">
             Leading teams to transform complex requirements into seamless, 
