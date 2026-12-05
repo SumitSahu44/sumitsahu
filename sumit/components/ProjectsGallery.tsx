@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import ProjectHomepagePreview from "@/components/ProjectHomepagePreview";
@@ -128,8 +129,8 @@ export default function ProjectsGallery({
         </div>
 
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
-          Showing {filteredProjects.length}{" "}
-          {filteredProjects.length === 1 ? "website" : "websites"}
+          Showing {filteredProjects.length} featured{" "}
+          {activeTab === "all" ? "websites" : `${PLATFORM_LABELS[activeTab]} builds`} · many more
         </p>
       </div>
 
@@ -234,6 +235,27 @@ export default function ProjectsGallery({
           })}
         </div>
       )}
+
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-[#101010] px-5 py-5 sm:flex-row sm:items-center sm:px-7">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#ff8c00]">
+            + Many more projects
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/70">
+            {activeTab === "shopify"
+              ? "These are a few featured Shopify storefronts — along with many more custom themes, D2C stores, and Liquid builds."
+              : activeTab === "custom"
+                ? "These are a few featured custom-coded MERN websites — plus many more full-stack web apps, portals, and client sites."
+                : "These are selected highlights from my work — along with many more Shopify storefronts and custom-coded MERN websites."}
+          </p>
+        </div>
+        <Link
+          href="/#contact"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-white/15 px-4 text-xs font-mono uppercase tracking-[0.12em] text-white transition-colors hover:border-[#ff8c00] hover:text-[#ff8c00]"
+        >
+          Discuss a project <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
     </>
   );
 }

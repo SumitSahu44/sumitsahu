@@ -401,7 +401,7 @@ const GsapHorizontalScroll = () => {
           </p>
         </div>
 
-        <div ref={rowRef} className="flex w-max min-h-0 flex-1 items-center px-4 pb-10 max-md:max-h-[min(52svh,28rem)] md:flex-none md:px-0 md:pb-0">
+        <div ref={rowRef} className="flex w-max min-h-0 flex-1 items-center px-4 pb-6 max-md:max-h-[min(55svh,30rem)] md:flex-none md:px-0 md:pb-0">
           {/* Word groups */}
           {wordGroups.map((group) => (
             <div
@@ -506,7 +506,7 @@ const GsapHorizontalScroll = () => {
             <div className="grid min-w-0 grid-cols-2 gap-2 md:gap-3">
               {projectPreviews.map(({ name, src }) => (
                 <figure key={name} className="min-w-0 overflow-hidden rounded-lg border border-[#17100b]/20 bg-[#17100b] text-white md:rounded-xl">
-                  <div className="relative h-12 bg-[#f6e4cc] max-md:[@media(max-height:650px)]:h-9 md:aspect-[16/10] md:h-auto">
+                  <div className="relative h-20 bg-[#f6e4cc] sm:h-24 max-md:[@media(max-height:650px)]:h-14 md:aspect-[16/10] md:h-auto">
                     <Image
                       src={src}
                       alt=""
